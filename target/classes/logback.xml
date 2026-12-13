@@ -1,0 +1,40 @@
+<configuration>
+    <!-- Console Appender: Отвечает за вывод логов в консоль (IDE) -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <!-- Формат вывода: Дата Время Уровень ИмяКласса(36 симв) - Сообщение -->
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+        <!-- Фильтр: Выводить в консоль только сообщения уровня DEBUG и выше (INFO, WARN, ERROR) -->
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>DEBUG</level>
+        </filter>
+    </appender>
+
+    <!-- Rolling File Appender: Записывает логи в файл с автоматической ротацией (созданием новых файлов) -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <!-- Путь к текущему файлу лога -->
+        <file>logs/app.log</file>
+        <!-- Политика ротации: создавать новый файл каждый день -->
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <!-- Шаблон имени архивных файлов: app.2023-10-25.log -->
+            <fileNamePattern>logs/app.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <!-- Хранить историю логов за последние 30 дней -->
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+        <!-- Фильтр: В файл писать только WARN и ERROR (чтобы не засорять файл обычными info) -->
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>WARN</level>
+        </filter>
+    </appender>
+
+    <!-- Корневой логгер: задает общий уровень логирования (DEBUG) -->
+    <root level="DEBUG">
+        <!-- Подключаем созданные выше аппендеры -->
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE" />
+    </root>
+</configuration>
